@@ -1,0 +1,92 @@
+name: Build macOS Client
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: '构建架构'
+        required: false
+        default: 'both'
+        type: choice
+        options:
+          - both
+          - arm64
+          - x64
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+
+jobs:
+  macos:
+    name: WatchForge macOS
+    runs-on: macos-14
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate brand icons
+        env:
+          ICON_URL: https://watchforge.app.workbuddy.host/brand-source.jpg?sharecode=OOXUGVILVG
+        run: |
+          set -e
+          python -m pip install --quiet Pillow numpy
+          curl -fsSL "$ICON_URL" -o /tmp/brand-source.jpg
+          WATCHFORGE_ICON_SRC=/tmp/brand-source.jpg python tools/make_icons.py
+          ls -lh desktop/build/
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build macOS app
+        working-directory: desktop
+        env:
+          # 关闭自动公证；如需公证请配置 Apple 凭据
+          CSC_LINK: ''
+          CSC_KEY_PASSWORD: ''
+        run: |
+          set -e
+          case "${{ inputs.arch }}" in
+            arm64) npx electron-builder --mac --arm64 ;;
+            x64)   npx electron-builder --mac --x64 ;;
+            *)     npx electron-builder --mac --x64 --arm64 ;;
+          esac
+
+      - name: Ad-hoc sign (免 Apple 开发者账号即可本机安装)
+        run: |
+          set -e
+          for app in dist/desktop/mac*/*.app; do
+            [ -d "$app" ] || continue
+            codesign --force --deep --sign - "$app" || true
+            echo "signed: $app"
+          done
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: watchforge-macos
+          path: |
+            dist/desktop/*.dmg
+            dist/desktop/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Summary
+        run: |
+          echo "### macOS 产物" >> $GITHUB_STEP_SUMMARY
+          ls -lh dist/desktop/*.dmg dist/desktop/*.zip 2>/dev/null | tee -a $GITHUB_STEP_SUMMARY || true

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>WatchForge</title>
+
+<!-- iOS 主屏幕独立运行：隐藏 Safari 地址栏与工具栏 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WatchForge">
+<meta name="application-name" content="WatchForge">
+<meta name="theme-color" content="#103160">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .boot { text-align: center; }
+  .boot img { width: 96px; height: 96px; display: block; margin: 0 auto 16px; }
+  .boot h1 {
+    margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .18em;
+    color: #103160; text-transform: uppercase;
+  }
+  noscript { display: block; margin-top: 16px; font-size: 13px; color: #555; }
+  noscript a { color: #2c78be; }
+</style>
+</head>
+<body>
+  <div class="boot">
+    <img src="icons/icon-192.png" alt="WatchForge">
+    <h1>WatchForge</h1>
+    <noscript>
+      请启用 JavaScript，或直接访问
+      <a href="https://steixuanhk.com/pages/watch-hub">STEIXUAN Watch Hub</a>
+    </noscript>
+  </div>
+
+<script>
+(function () {
+  var TARGET = 'https://steixuanhk.com/pages/watch-hub';
+  var done = false;
+  function go() {
+    if (done) return;
+    done = true;
+    window.location.replace(TARGET);
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(go, go);
+    setTimeout(go, 1200);   // 兜底：无论 SW 是否注册成功都立即进入页面
+  } else {
+    go();
+  }
+})();
+</script>
+</body>
+</html>

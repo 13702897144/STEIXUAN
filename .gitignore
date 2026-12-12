@@ -1,0 +1,42 @@
+# 依赖
+node_modules/
+
+# 本地工具链缓存（体积大，不入库）
+_dl/
+_sdk/
+
+# 构建产物
+dist/
+desktop/out/
+android/build/
+android/app/build/
+android/.gradle/
+.gradle/
+
+# 下载页托管目录（含安装包，体积大）
+downloads/
+
+# 二进制图标（CI 会用 tools/make_icons.py 从线上品牌源图重新生成）
+shared/icons/
+desktop/build/
+android/app/src/main/res/mipmap-mdpi/
+android/app/src/main/res/mipmap-hdpi/
+android/app/src/main/res/mipmap-xhdpi/
+android/app/src/main/res/mipmap-xxhdpi/
+android/app/src/main/res/mipmap-xxxhdpi/
+android/app/src/main/res/drawable-nodpi/
+ios/WatchForge/Assets.xcassets/AppIcon.appiconset/*.png
+
+# 签名密钥（口令见 android/app/build.gradle，CI 构建 Android 时请改用仓库 Secret）
+keystore/
+android/keystore/
+*.jks
+*.p12
+*.mobileprovision
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

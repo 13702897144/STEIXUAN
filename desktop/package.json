@@ -1,0 +1,100 @@
+{
+  "name": "watchforge",
+  "productName": "WatchForge",
+  "version": "1.0.0",
+  "description": "WatchForge — STEIXUAN watch hub desktop client",
+  "author": {
+    "name": "STEIXUAN",
+    "email": "support@steixuanhk.com"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac --x64 --arm64",
+    "dist:all": "electron-builder --win --mac"
+  },
+  "devDependencies": {
+    "electron": "33.3.1",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.steixuan.watchforge",
+    "productName": "WatchForge",
+    "copyright": "Copyright © 2026 STEIXUAN",
+    "directories": {
+      "output": "../dist/desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "ui/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WatchForge-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "WatchForge-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WatchForge",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "category": "public.app-category.shopping",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "WatchForge-${version}-${arch}.${ext}",
+      "identity": null,
+      "extendInfo": {
+        "NSCameraUsageDescription": "WatchForge does not use the camera.",
+        "NSMicrophoneUsageDescription": "WatchForge does not use the microphone.",
+        "NSLocationWhenInUseUsageDescription": "WatchForge does not use your location."
+      }
+    },
+    "electronDist": "node_modules/electron/dist"
+  }
+}
