@@ -22,7 +22,7 @@ on:
 jobs:
   macos:
     name: WatchForge macOS
-    runs-on: macos-14
+    runs-on: macos-13
     timeout-minutes: 40
 
     steps:
