@@ -39,13 +39,10 @@ jobs:
           python-version: '3.12'
 
       - name: Generate brand icons
-        env:
-          ICON_URL: https://watchforge.app.workbuddy.host/brand-source.jpg?sharecode=OOXUGVILVG
         run: |
           set -e
           python -m pip install --quiet Pillow numpy
-          curl -fsSL "$ICON_URL" -o /tmp/brand-source.jpg
-          WATCHFORGE_ICON_SRC=/tmp/brand-source.jpg python tools/make_icons.py
+          WATCHFORGE_ICON_SRC="$PWD/assets/brand-source.jpg" python tools/make_icons.py
           ls -lh ios/WatchForge/Assets.xcassets/AppIcon.appiconset/
 
       - name: Build unsigned archive
