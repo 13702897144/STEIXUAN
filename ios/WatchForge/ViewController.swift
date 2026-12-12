@@ -168,18 +168,6 @@ final class ViewController: UIViewController, WKNavigationDelegate, WKUIDelegate
         present(alert, animated: true)
     }
 
-    /// 文件选择（网页内上传控件）。
-    func webView(_ webView: WKWebView,
-                 runOpenPanelWith parameters: WKOpenPanelParameters,
-                 initiatedByFrame frame: WKFrameInfo,
-                 completionHandler: @escaping ([URL]?) -> Void) {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
-        picker.allowsMultipleSelection = parameters.allowsMultipleSelection
-        picker.modalPresentationStyle = .formSheet
-        present(picker, animated: true)
-        // 交由系统面板处理；取消时回调 nil
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            completionHandler(nil)
-        }
-    }
+    // 注：文件上传（<input type="file">）不实现 runOpenPanelWith —— 该 API 在 iOS 上仅 18.4+ 可用，
+    // 且 WKWebView 默认即会弹出系统文件 / 相册选择器，行为已满足需求。
 }
