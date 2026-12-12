@@ -24,6 +24,8 @@ jobs:
     name: WatchForge macOS
     runs-on: macos-15
     timeout-minutes: 40
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -82,6 +84,17 @@ jobs:
             dist/desktop/*.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG=v1.0.0
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "WatchForge 1.0.0" \
+              --notes "WatchForge 客户端安装包（STEIXUAN Watch Hub 网页封装）"
+          gh release upload "$TAG" dist/desktop/*.dmg dist/desktop/*.zip --clobber
 
       - name: Summary
         run: |
