@@ -145,3 +145,5 @@ jobs:
         run: |
           echo "### iOS 产物" >> $GITHUB_STEP_SUMMARY
           find ios/build -name "*.ipa" -exec ls -lh {} \; | tee -a $GITHUB_STEP_SUMMARY || true
+
+# 注：仓库已设为公开，macOS runner 可用免费额度。

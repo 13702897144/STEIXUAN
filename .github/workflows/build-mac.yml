@@ -90,3 +90,5 @@ jobs:
         run: |
           echo "### macOS 产物" >> $GITHUB_STEP_SUMMARY
           ls -lh dist/desktop/*.dmg dist/desktop/*.zip 2>/dev/null | tee -a $GITHUB_STEP_SUMMARY || true
+
+# 注：仓库已设为公开，macOS runner 可用免费额度。
