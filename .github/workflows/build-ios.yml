@@ -21,7 +21,7 @@ on:
 jobs:
   ios:
     name: WatchForge iOS
-    runs-on: macos-13
+    runs-on: macos-15
     timeout-minutes: 40
 
     steps:
@@ -146,4 +146,4 @@ jobs:
           echo "### iOS 产物" >> $GITHUB_STEP_SUMMARY
           find ios/build -name "*.ipa" -exec ls -lh {} \; | tee -a $GITHUB_STEP_SUMMARY || true
 
-# 注：仓库已设为公开，macOS runner 可用免费额度。
+# 注：macos-13 镜像已于 2025 年退役，改用 macos-15（arm64，公开仓库免费）。
