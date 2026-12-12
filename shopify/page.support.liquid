@@ -1,0 +1,144 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code | default: 'zh-TW' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>技術服務 — STEIXUAN</title>
+  <meta name="description" content="WatchForge 官方客戶端下載：Windows、macOS、iOS、Android。">
+  {{ content_for_header }}
+  <link rel="stylesheet" href="{{ 'base.css' | asset_url }}" media="all">
+  <link rel="stylesheet" href="{{ 'section-corporate.css' | asset_url }}" media="all">
+  <style>
+    html { font-size: 62.5%; }
+    body { margin: 0; background: #fff; }
+    .section-corporate { min-height: 100vh; display: flex; flex-direction: column; }
+    .section-corporate > #techservice { flex: 1 0 auto; }
+  </style>
+</head>
+<body>
+<div class="section-corporate corp">
+
+<header class="chead" id="top"> <div class="chead__bar"> <a href="/" class="chead__logo"><img src="https://cdn.shopify.com/s/files/1/0793/0907/8748/files/logo-steixuan.png?v=1796764225&amp;width=400" alt="STEIXUAN" width="400" height="70" class="chead__logo-img"> </a> <div class="chead__utility"> <a href="/pages/company#contact" class="chead__inquiry">詢盤合作</a><form method="post" action="/localization" id="CorpLangForm" accept-charset="UTF-8" class="chead__lang" enctype="multipart/form-data"><input type="hidden" name="form_type" value="localization" /><input type="hidden" name="utf8" value="✓" /><input type="hidden" name="_method" value="put" /><input type="hidden" name="return_to" value="{{ request.path }}" /><button type="submit" name="locale_code" value="zh-TW" class="chead__lang-btn is-active" lang="zh-TW" hreflang="zh-TW" aria-current="true" >繁中</button><button type="submit" name="locale_code" value="en" class="chead__lang-btn" lang="en" hreflang="en" >EN</button></form></div> </div> <nav class="chead__nav" aria-label="企業導覽"> <ul class="chead__nav-list"><li><a href="/pages/company#atelier">關於集團</a></li><li><a href="/pages/company#profile">公司概況</a></li><li><a href="/pages/company#operation">營運架構</a></li><li><a href="/pages/company#team">我們的團隊</a></li><li><a href="/pages/company#history">發展歷程</a></li><li><a href="/pages/company#sustainability">可持續發展</a></li><li><a href="/pages/company#capabilities">我們的能力</a></li><li><a href="/pages/company#quality">品質保證</a></li></ul> </nav> </header>
+
+<section id="techservice" style="background:#ffffff;padding:72px 0;border-top:1px solid #e6e6e6;">
+  <div style="max-width:960px;margin:0 auto;padding:0 20px;">
+
+    <h2 style="font-family:var(--font-heading-family,Georgia,'Times New Roman',serif);font-size:28px;font-weight:700;line-height:1.3;letter-spacing:.02em;color:#111111;margin:0 0 14px;">技術服務</h2>
+
+    <p style="font-size:15px;line-height:1.75;color:#444444;margin:0 0 36px;max-width:660px;">
+      WatchForge 為 STEIXUAN 自訂腕錶選配中心的官方客戶端，支援 Windows、macOS、iOS 與 Android。
+      客戶端內提供與官網一致的選配、預覽與下單體驗。
+    </p>
+
+    <ul style="list-style:none;margin:0;padding:0;border-top:1px solid #e6e6e6;">
+
+      <li style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #e6e6e6;">
+        <div style="min-width:200px;">
+          <strong style="display:block;font-size:16px;font-weight:600;color:#111111;letter-spacing:.02em;">Windows</strong>
+          <span style="font-size:13px;color:#6b6b6b;">Windows 10 / 11 · 64-bit</span>
+        </div>
+        <span style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://watchforge-download.app.workbuddy.host/WatchForge-Setup-1.0.0-x64.exe?sharecode=GTUXSFX7VS"
+             style="display:inline-block;padding:10px 22px;background:#111111;color:#ffffff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;">下載安裝包</a>
+          <a href="https://watchforge-download.app.workbuddy.host/WatchForge-1.0.0-portable.exe?sharecode=GTUXSFX7VS"
+             style="display:inline-block;padding:10px 22px;background:#ffffff;color:#111111;border:1px solid #111111;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;">免安裝便攜版</a>
+        </span>
+      </li>
+
+      <li style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #e6e6e6;">
+        <div style="min-width:200px;">
+          <strong style="display:block;font-size:16px;font-weight:600;color:#111111;letter-spacing:.02em;">macOS</strong>
+          <span style="font-size:13px;color:#6b6b6b;">Apple Silicon / Intel</span>
+        </div>
+        <span style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://github.com/STEIXUAN/watchforge/releases/download/v1.0.0/WatchForge-1.0.0-arm64.dmg"
+             style="display:inline-block;padding:10px 22px;background:#111111;color:#ffffff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;">Apple Silicon 版</a>
+          <a href="https://github.com/STEIXUAN/watchforge/releases/download/v1.0.0/WatchForge-1.0.0-x64.dmg"
+             style="display:inline-block;padding:10px 22px;background:#ffffff;color:#111111;border:1px solid #111111;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;">Intel 版</a>
+        </span>
+      </li>
+
+      <li style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #e6e6e6;">
+        <div style="min-width:200px;">
+          <strong style="display:block;font-size:16px;font-weight:600;color:#111111;letter-spacing:.02em;">iOS</strong>
+          <span style="font-size:13px;color:#6b6b6b;">iPhone / iPad · iOS 14 以上</span>
+        </div>
+        <a href="https://github.com/STEIXUAN/watchforge/releases/download/v1.0.0/WatchForge-unsigned.ipa"
+           style="display:inline-block;padding:10px 22px;background:#111111;color:#ffffff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;">下載 IPA</a>
+      </li>
+
+      <li style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #e6e6e6;">
+        <div style="min-width:200px;">
+          <strong style="display:block;font-size:16px;font-weight:600;color:#111111;letter-spacing:.02em;">Android</strong>
+          <span style="font-size:13px;color:#6b6b6b;">Android 7.0 以上</span>
+        </div>
+        <a href="https://watchforge-download.app.workbuddy.host/WatchForge-1.0.0-release.apk?sharecode=GTUXSFX7VS"
+           style="display:inline-block;padding:10px 22px;background:#111111;color:#ffffff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.04em;">下載 APK</a>
+      </li>
+
+    </ul>
+
+    <p style="font-size:13px;line-height:1.7;color:#6b6b6b;margin:28px 0 0;">
+      所有下載亦可於下載頁取得：
+      <a href="https://watchforge-download.app.workbuddy.host/?sharecode=GTUXSFX7VS"
+         style="color:#111111;text-decoration:underline;">WatchForge 下載頁</a>
+    </p>
+
+  </div>
+</section>
+
+<footer class="cfoot">
+  <div class="cfoot__cols">
+    <div class="cfoot__col">
+      <h2 class="cfoot__heading">關於 STEIXUAN</h2>
+      <ul class="cfoot__list">
+        <li><a href="/pages/company#atelier">工坊宣言</a></li>
+        <li><a href="/pages/company#profile">公司概況</a></li>
+        <li><a href="/pages/company#operation">營運架構</a></li>
+        <li><a href="/pages/company#team">我們的團隊</a></li>
+        <li><a href="/pages/company#history">發展歷程</a></li>
+      </ul>
+    </div>
+    <div class="cfoot__col">
+      <h2 class="cfoot__heading">業務與能力</h2>
+      <ul class="cfoot__list">
+        <li><a href="/pages/company#capabilities">我們的能力</a></li>
+        <li><a href="/pages/company#quality">品質保證</a></li>
+        <li><a href="/pages/company#partners">合作夥伴</a></li><li><a href="/company/support">技術服務</a></li>
+      </ul>
+    </div>
+    <div class="cfoot__col">
+      <h2 class="cfoot__heading">使命與可持續</h2>
+      <ul class="cfoot__list">
+        <li><a href="/pages/company#purpose">我們的使命</a></li>
+        <li><a href="/pages/company#purpose">核心價值</a></li>
+        <li><a href="/pages/company#sustainability">可持續發展</a></li>
+      </ul>
+    </div>
+    <div class="cfoot__col">
+      <h2 class="cfoot__heading">聯絡</h2>
+      <ul class="cfoot__list">
+        <li><a href="tel:+85263623132">+852 63623132</a></li>
+        <li><a href="mailto:info@steixuan.com">info@steixuan.com</a></li>
+        <li class="cfoot__plain">英國｜美國｜上海｜深圳｜廣州</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cfoot__bottom">
+    <ul class="cfoot__utility">
+      <li><a href="/pages/company#contact">聯絡我們</a></li>
+      <li><a href="#top">回到頂部</a></li>
+      <li><a href="/">回到商店</a></li>
+    </ul>
+    <p class="cfoot__company">斯逸軒國際貿易有限公司</p>
+    <p class="cfoot__copy">
+      &copy; 2026 斯逸軒國際貿易有限公司 &middot;
+      保留一切權利。
+    </p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
